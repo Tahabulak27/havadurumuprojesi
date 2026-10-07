@@ -1,4 +1,4 @@
-const searchInput = document.querySelector("#searchInput");
+const searchInput = document.querySelector("#seartchInput");
 const cityNameEl = document.querySelector(".cityName");
 const degreeEl = document.querySelector(".degree");
 const descEl = document.querySelector(".desc");
