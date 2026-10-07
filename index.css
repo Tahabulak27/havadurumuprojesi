@@ -1,0 +1,145 @@
+/* --- GENEL TASARIM VE KART GÖRÜNÜMÜ --- */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Bebas Neue", sans-serif;
+    background-color: #87CEEB; 
+    transition: background 1s ease; 
+    overflow: hidden; 
+}
+
+.app {
+    background: rgba(255, 255, 255, 0.2); 
+    backdrop-filter: blur(10px); 
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); 
+    text-align: center;
+    color: white;
+    width: 300px;
+    z-index: 100; /* Kart en üstte dursun */
+    position: relative;
+}
+
+body.night .app { background: rgba(0, 0, 0, 0.6); }
+
+.app h1 { margin-top: 0; font-size: 3rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.4); }
+input { width: 80%; padding: 10px; border: none; border-radius: 5px; font-family: inherit; font-size: 1.2rem; outline: none; text-align: center; }
+.content { margin-top: 20px; }
+.cityName { font-size: 2.5rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+.degree { font-size: 4.5rem; margin: 10px 0; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); }
+.desc { font-size: 1.5rem; letter-spacing: 2px; text-transform: capitalize; }
+
+/* --- GERÇEKÇİ ARKA PLAN RENKLERİ --- */
+body.sunny { background: linear-gradient(to bottom, #4A90E2, #87CEEB); }
+body.sunny.night { background: linear-gradient(to bottom, #070B19, #152238); }
+body.rainy { background: linear-gradient(to bottom, #3a4b56, #6b7b8c); }
+body.rainy.night { background: linear-gradient(to bottom, #0d1319, #1a252c); }
+body.snowy { background: linear-gradient(to bottom, #9ab7d3, #c5d6e0); }
+body.snowy.night { background: linear-gradient(to bottom, #111e2f, #2a3c54); }
+body.cloudy { background: linear-gradient(to bottom, #607d8b, #90a4ae); }
+body.cloudy.night { background: linear-gradient(to bottom, #182024, #263238); }
+
+/* --- GERÇEKÇİ EFEKTLER İÇİN KONTEYNER --- */
+#weather-effects {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; /* Tıklamaları engellemesin */
+    z-index: 1; /* Kartın arkasında kalsın */
+}
+
+/* 1. GERÇEK GÜNEŞ */
+.real-sun {
+    position: absolute;
+    top: 10%; right: 15%;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,235,140,1) 30%, rgba(255,200,0,0.8) 50%, rgba(255,200,0,0) 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 100px 40px rgba(255, 215, 0, 0.4);
+    animation: pulseSun 4s infinite alternate;
+}
+
+/* 2. GERÇEK AY VE YILDIZLAR */
+.real-moon {
+    position: absolute;
+    top: 10%; right: 15%;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, #fff 0%, #f0f0f0 40%, transparent 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 50px 10px rgba(255, 255, 255, 0.3);
+}
+.star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+/* 3. GERÇEKÇİ YAĞMUR DAMLALARI */
+.rain-drop {
+    position: absolute;
+    top: -100px;
+    width: 1.5px;
+    height: 60px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.6));
+    animation: fallRain linear infinite;
+}
+
+/* 4. GERÇEKÇİ KAR TANELERİ */
+.snow-flake {
+    position: absolute;
+    top: -20px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 5px 2px rgba(255,255,255,0.5);
+    animation: fallSnow linear infinite;
+}
+
+/* 5. GERÇEKÇİ BULUTLAR */
+.real-cloud {
+    position: absolute;
+    width: 200px; height: 60px;
+    background: white;
+    border-radius: 50px;
+    filter: blur(10px);
+    animation: floatCloud linear infinite alternate;
+}
+.real-cloud::before {
+    content: ''; position: absolute;
+    top: -40px; left: 30px;
+    width: 80px; height: 80px;
+    background: white; border-radius: 50%;
+}
+.real-cloud::after {
+    content: ''; position: absolute;
+    top: -20px; right: 40px;
+    width: 60px; height: 60px;
+    background: white; border-radius: 50%;
+}
+
+/* --- ANİMASYONLAR --- */
+@keyframes fallRain {
+    to { transform: translateY(120vh); }
+}
+@keyframes fallSnow {
+    0% { transform: translateY(-10vh) translateX(0); }
+    50% { transform: translateY(50vh) translateX(20px); }
+    100% { transform: translateY(110vh) translateX(-20px); }
+}
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes pulseSun {
+    0% { box-shadow: 0 0 80px 30px rgba(255, 215, 0, 0.4); }
+    100% { box-shadow: 0 0 120px 50px rgba(255, 215, 0, 0.6); }
+}
+@keyframes floatCloud {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(30px); }
+}
